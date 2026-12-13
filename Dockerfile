@@ -10,6 +10,7 @@ RUN apt-get update \
         libegl1 \
         libgles2 \
         libgl1 \
+        libglib2.0-0 \
         libstdc++6 \
     && rm -rf /var/lib/apt/lists/*
 
