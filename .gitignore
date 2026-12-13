@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv*/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# React
+node_modules/
+dist/
+
+# ML
+ml/*/dataset/
+/ml/datasets/
+/ml/dataset_output/
+/ml/external_datasets/
+/ml/models/experiments/
+/ml/models/mudra/hand_landmarks/
+/ml/models/navarasa/blendshapes/
+/ml/models/navarasa/combined/
+/ml/models/navarasa/face_landmarks/
+/ml/reports/
+/ml/**/*.zip
+*.h5
+*.keras
+*.onnx
+/frontend/public/__smoke_*.jpg
+
+# IDE
+.vscode/

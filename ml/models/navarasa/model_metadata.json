@@ -1,0 +1,820 @@
+{
+  "task": "navarasa",
+  "selected_feature_set": "combined",
+  "feature_dimensions": 1486,
+  "feature_order": [
+    "face_landmarks",
+    "blendshapes"
+  ],
+  "selected_candidate": "mlp_hidden_128",
+  "selected_configuration": {
+    "algorithm": "MLPClassifier",
+    "hidden_layer_sizes": [
+      128
+    ],
+    "alpha": 0.001,
+    "max_iter": 150,
+    "early_stopping": true,
+    "scaler": "StandardScaler"
+  },
+  "selection_policy": "Validation macro F1 primary; lowest per-class validation F1, weighted F1, then accuracy are tie-breakers.",
+  "class_labels": [
+    "Adbhuta",
+    "Bhayanaka",
+    "Bibhatsa",
+    "Hasya",
+    "Karuna",
+    "Raudra",
+    "Shanta",
+    "Shringara",
+    "Veera"
+  ],
+  "random_seed": 42,
+  "detection_policy": "Failed detections retained in manifests/reports and excluded from model fitting/scoring; all-zero sentinels are not valid feature rows.",
+  "preprocessing_policy": "StandardScaler is fitted only on training data inside the saved SVM/MLP pipeline. Random Forest uses raw landmark features.",
+  "scaler_file": null,
+  "scaler_note": "Scaler, when required, is serialized inside best_model.joblib.",
+  "split_counts": {
+    "train": {
+      "all": 36643,
+      "detected": 23546
+    },
+    "validation": {
+      "all": 3131,
+      "detected": 2788
+    },
+    "test": {
+      "all": 6787,
+      "detected": 4835
+    }
+  },
+  "validation_candidates": [
+    {
+      "candidate": "random_forest_depth_24",
+      "feature_set": "blendshapes",
+      "configuration": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 150,
+        "max_depth": 24,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_metrics": {
+        "accuracy": 0.36119081779053086,
+        "precision_macro": 0.35174262050455174,
+        "precision_weighted": 0.386734344353217,
+        "recall_macro": 0.3795285730897092,
+        "recall_weighted": 0.36119081779053086,
+        "f1_macro": 0.34480244502091684,
+        "f1_weighted": 0.3540028120113892
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.5547892720306513,
+        "Bhayanaka": 0.19047619047619047,
+        "Bibhatsa": 0.2736842105263158,
+        "Hasya": 0.08955223880597014,
+        "Karuna": 0.25119236883942764,
+        "Raudra": 0.6083333333333333,
+        "Shanta": 0.7580645161290323,
+        "Shringara": 0.3368421052631579,
+        "Veera": 0.04028776978417266
+      },
+      "lowest_class_f1": 0.04028776978417266,
+      "fit_and_validation_seconds": 3.97,
+      "warnings": []
+    },
+    {
+      "candidate": "random_forest_depth_unlimited",
+      "feature_set": "blendshapes",
+      "configuration": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 150,
+        "max_depth": null,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_metrics": {
+        "accuracy": 0.36908177905308465,
+        "precision_macro": 0.3594635690200818,
+        "precision_weighted": 0.3929439048203022,
+        "recall_macro": 0.38404369536619076,
+        "recall_weighted": 0.36908177905308465,
+        "f1_macro": 0.3522849863759339,
+        "f1_weighted": 0.3630461263995444
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.5869894099848714,
+        "Bhayanaka": 0.17103448275862068,
+        "Bibhatsa": 0.27154046997389036,
+        "Hasya": 0.13023255813953488,
+        "Karuna": 0.24836601307189543,
+        "Raudra": 0.5751633986928104,
+        "Shanta": 0.7723577235772358,
+        "Shringara": 0.36043956043956044,
+        "Veera": 0.054441260744985676
+      },
+      "lowest_class_f1": 0.054441260744985676,
+      "fit_and_validation_seconds": 3.91,
+      "warnings": []
+    },
+    {
+      "candidate": "linear_svm_c_0.1",
+      "feature_set": "blendshapes",
+      "configuration": {
+        "algorithm": "LinearSVC",
+        "kernel": "linear",
+        "C": 0.1,
+        "class_weight": "balanced",
+        "max_iter": 5000,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.2306312769010043,
+        "precision_macro": 0.22262189422376372,
+        "precision_weighted": 0.20934942718405833,
+        "recall_macro": 0.2939749214235183,
+        "recall_weighted": 0.2306312769010043,
+        "f1_macro": 0.23663857313513978,
+        "f1_weighted": 0.20446073655081642
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.32679738562091504,
+        "Bhayanaka": 0.005479452054794521,
+        "Bibhatsa": 0.35805626598465473,
+        "Hasya": 0.0,
+        "Karuna": 0.04395604395604396,
+        "Raudra": 0.3611111111111111,
+        "Shanta": 0.6842105263157895,
+        "Shringara": 0.3425414364640884,
+        "Veera": 0.007594936708860759
+      },
+      "lowest_class_f1": 0.0,
+      "fit_and_validation_seconds": 2.19,
+      "warnings": []
+    },
+    {
+      "candidate": "linear_svm_c_1.0",
+      "feature_set": "blendshapes",
+      "configuration": {
+        "algorithm": "LinearSVC",
+        "kernel": "linear",
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 5000,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.23134863701578193,
+        "precision_macro": 0.2233357404357043,
+        "precision_weighted": 0.2099717522795386,
+        "recall_macro": 0.29508603253462945,
+        "recall_weighted": 0.23134863701578193,
+        "f1_macro": 0.23753883861132094,
+        "f1_weighted": 0.20508746076221707
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.32733224222585927,
+        "Bhayanaka": 0.005479452054794521,
+        "Bibhatsa": 0.35989717223650386,
+        "Hasya": 0.0,
+        "Karuna": 0.04395604395604396,
+        "Raudra": 0.3611111111111111,
+        "Shanta": 0.6899563318777293,
+        "Shringara": 0.3425414364640884,
+        "Veera": 0.007575757575757576
+      },
+      "lowest_class_f1": 0.0,
+      "fit_and_validation_seconds": 2.36,
+      "warnings": []
+    },
+    {
+      "candidate": "mlp_hidden_64",
+      "feature_set": "blendshapes",
+      "configuration": {
+        "algorithm": "MLPClassifier",
+        "hidden_layer_sizes": [
+          64
+        ],
+        "alpha": 0.001,
+        "max_iter": 150,
+        "early_stopping": true,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.2901721664275466,
+        "precision_macro": 0.3082774410517595,
+        "precision_weighted": 0.3420398554326551,
+        "recall_macro": 0.31013992782782523,
+        "recall_weighted": 0.2901721664275466,
+        "f1_macro": 0.28917132605097506,
+        "f1_weighted": 0.29823119585457836
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.4010371650821089,
+        "Bhayanaka": 0.20761245674740483,
+        "Bibhatsa": 0.1769041769041769,
+        "Hasya": 0.04020100502512563,
+        "Karuna": 0.3344947735191638,
+        "Raudra": 0.43137254901960786,
+        "Shanta": 0.6239316239316239,
+        "Shringara": 0.35664335664335667,
+        "Veera": 0.030344827586206897
+      },
+      "lowest_class_f1": 0.030344827586206897,
+      "fit_and_validation_seconds": 3.35,
+      "warnings": []
+    },
+    {
+      "candidate": "mlp_hidden_128",
+      "feature_set": "blendshapes",
+      "configuration": {
+        "algorithm": "MLPClassifier",
+        "hidden_layer_sizes": [
+          128
+        ],
+        "alpha": 0.001,
+        "max_iter": 150,
+        "early_stopping": true,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.38091822094691535,
+        "precision_macro": 0.37549306273067884,
+        "precision_weighted": 0.4398797970544817,
+        "recall_macro": 0.3677487225532029,
+        "recall_weighted": 0.38091822094691535,
+        "f1_macro": 0.35484715628118313,
+        "f1_weighted": 0.3954928745026636
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.5745212323064113,
+        "Bhayanaka": 0.3969795037756203,
+        "Bibhatsa": 0.19801980198019803,
+        "Hasya": 0.07052896725440806,
+        "Karuna": 0.4006568144499179,
+        "Raudra": 0.4689655172413793,
+        "Shanta": 0.697986577181208,
+        "Shringara": 0.3236514522821577,
+        "Veera": 0.06231454005934718
+      },
+      "lowest_class_f1": 0.06231454005934718,
+      "fit_and_validation_seconds": 8.0,
+      "warnings": []
+    },
+    {
+      "candidate": "random_forest_depth_24",
+      "feature_set": "face_landmarks",
+      "configuration": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 150,
+        "max_depth": 24,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_metrics": {
+        "accuracy": 0.2898134863701578,
+        "precision_macro": 0.30645993230418134,
+        "precision_weighted": 0.37641729125200984,
+        "recall_macro": 0.2791590061476426,
+        "recall_weighted": 0.2898134863701578,
+        "f1_macro": 0.2695524223937396,
+        "f1_weighted": 0.31149905900544844
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.48269581056466304,
+        "Bhayanaka": 0.24421052631578946,
+        "Bibhatsa": 0.1282798833819242,
+        "Hasya": 0.03827751196172249,
+        "Karuna": 0.43137254901960786,
+        "Raudra": 0.5130111524163569,
+        "Shanta": 0.3333333333333333,
+        "Shringara": 0.18823529411764706,
+        "Veera": 0.06655574043261231
+      },
+      "lowest_class_f1": 0.03827751196172249,
+      "fit_and_validation_seconds": 21.55,
+      "warnings": []
+    },
+    {
+      "candidate": "random_forest_depth_unlimited",
+      "feature_set": "face_landmarks",
+      "configuration": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 150,
+        "max_depth": null,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_metrics": {
+        "accuracy": 0.27223816355810615,
+        "precision_macro": 0.2912079068892381,
+        "precision_weighted": 0.3614090269069347,
+        "recall_macro": 0.26968273970113676,
+        "recall_weighted": 0.27223816355810615,
+        "f1_macro": 0.2570132375499856,
+        "f1_weighted": 0.2936430055546523
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.4583333333333333,
+        "Bhayanaka": 0.2047930283224401,
+        "Bibhatsa": 0.12482269503546099,
+        "Hasya": 0.03611738148984198,
+        "Karuna": 0.4107142857142857,
+        "Raudra": 0.4981684981684982,
+        "Shanta": 0.35121951219512193,
+        "Shringara": 0.16666666666666666,
+        "Veera": 0.06228373702422145
+      },
+      "lowest_class_f1": 0.03611738148984198,
+      "fit_and_validation_seconds": 22.55,
+      "warnings": []
+    },
+    {
+      "candidate": "linear_svm_c_0.1",
+      "feature_set": "face_landmarks",
+      "configuration": {
+        "algorithm": "LinearSVC",
+        "kernel": "linear",
+        "C": 0.1,
+        "class_weight": "balanced",
+        "max_iter": 5000,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.312051649928264,
+        "precision_macro": 0.3694393777160277,
+        "precision_weighted": 0.4211582986198543,
+        "recall_macro": 0.3451209853311409,
+        "recall_weighted": 0.312051649928264,
+        "f1_macro": 0.32645509813748536,
+        "f1_weighted": 0.33115767235078025
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.3779527559055118,
+        "Bhayanaka": 0.24438902743142144,
+        "Bibhatsa": 0.1607565011820331,
+        "Hasya": 0.16029143897996356,
+        "Karuna": 0.3373015873015873,
+        "Raudra": 0.685823754789272,
+        "Shanta": 0.7239819004524887,
+        "Shringara": 0.19141914191419143,
+        "Veera": 0.056179775280898875
+      },
+      "lowest_class_f1": 0.056179775280898875,
+      "fit_and_validation_seconds": 240.82,
+      "warnings": []
+    },
+    {
+      "candidate": "linear_svm_c_1.0",
+      "feature_set": "face_landmarks",
+      "configuration": {
+        "algorithm": "LinearSVC",
+        "kernel": "linear",
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 5000,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.3428981348637016,
+        "precision_macro": 0.39872185451648806,
+        "precision_weighted": 0.4609197537152162,
+        "recall_macro": 0.36093593811960045,
+        "recall_weighted": 0.3428981348637016,
+        "f1_macro": 0.3533139332908277,
+        "f1_weighted": 0.3701650766589112
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.396078431372549,
+        "Bhayanaka": 0.3632075471698113,
+        "Bibhatsa": 0.15421686746987953,
+        "Hasya": 0.26359143327841844,
+        "Karuna": 0.34901960784313724,
+        "Raudra": 0.6996047430830039,
+        "Shanta": 0.7441860465116279,
+        "Shringara": 0.14652014652014653,
+        "Veera": 0.06340057636887608
+      },
+      "lowest_class_f1": 0.06340057636887608,
+      "fit_and_validation_seconds": 622.22,
+      "warnings": []
+    },
+    {
+      "candidate": "mlp_hidden_64",
+      "feature_set": "face_landmarks",
+      "configuration": {
+        "algorithm": "MLPClassifier",
+        "hidden_layer_sizes": [
+          64
+        ],
+        "alpha": 0.001,
+        "max_iter": 150,
+        "early_stopping": true,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.3206599713055954,
+        "precision_macro": 0.34716981250522516,
+        "precision_weighted": 0.3905067084668424,
+        "recall_macro": 0.3188915271371725,
+        "recall_weighted": 0.3206599713055954,
+        "f1_macro": 0.31201856224945124,
+        "f1_weighted": 0.33623143052497667
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.5590062111801242,
+        "Bhayanaka": 0.10659186535764376,
+        "Bibhatsa": 0.23625254582484725,
+        "Hasya": 0.10138248847926268,
+        "Karuna": 0.4245614035087719,
+        "Raudra": 0.45265588914549654,
+        "Shanta": 0.7703703703703704,
+        "Shringara": 0.12903225806451613,
+        "Veera": 0.028314028314028315
+      },
+      "lowest_class_f1": 0.028314028314028315,
+      "fit_and_validation_seconds": 21.97,
+      "warnings": []
+    },
+    {
+      "candidate": "mlp_hidden_128",
+      "feature_set": "face_landmarks",
+      "configuration": {
+        "algorithm": "MLPClassifier",
+        "hidden_layer_sizes": [
+          128
+        ],
+        "alpha": 0.001,
+        "max_iter": 150,
+        "early_stopping": true,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.47453371592539456,
+        "precision_macro": 0.4269369436927721,
+        "precision_weighted": 0.4983756141217697,
+        "recall_macro": 0.44226157281785583,
+        "recall_weighted": 0.47453371592539456,
+        "f1_macro": 0.4259766542710186,
+        "f1_weighted": 0.47877207245804654
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.5841584158415841,
+        "Bhayanaka": 0.6486486486486487,
+        "Bibhatsa": 0.2717391304347826,
+        "Hasya": 0.17564870259481039,
+        "Karuna": 0.4287949921752739,
+        "Raudra": 0.7407407407407407,
+        "Shanta": 0.7775175644028103,
+        "Shringara": 0.14065934065934066,
+        "Veera": 0.06588235294117648
+      },
+      "lowest_class_f1": 0.06588235294117648,
+      "fit_and_validation_seconds": 24.86,
+      "warnings": []
+    },
+    {
+      "candidate": "random_forest_depth_24",
+      "feature_set": "combined",
+      "configuration": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 150,
+        "max_depth": 24,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_metrics": {
+        "accuracy": 0.3784074605451937,
+        "precision_macro": 0.39711472828200356,
+        "precision_weighted": 0.4594021496718065,
+        "recall_macro": 0.38818109057127276,
+        "recall_weighted": 0.3784074605451937,
+        "f1_macro": 0.3661261213025934,
+        "f1_weighted": 0.3934798129758223
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.5857019810508183,
+        "Bhayanaka": 0.2545454545454545,
+        "Bibhatsa": 0.2564102564102564,
+        "Hasya": 0.05741626794258373,
+        "Karuna": 0.4658040665434381,
+        "Raudra": 0.6607142857142857,
+        "Shanta": 0.6698564593301436,
+        "Shringara": 0.2938388625592417,
+        "Veera": 0.05084745762711865
+      },
+      "lowest_class_f1": 0.05084745762711865,
+      "fit_and_validation_seconds": 26.08,
+      "warnings": []
+    },
+    {
+      "candidate": "random_forest_depth_unlimited",
+      "feature_set": "combined",
+      "configuration": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 150,
+        "max_depth": null,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_metrics": {
+        "accuracy": 0.37733142037302725,
+        "precision_macro": 0.39290716658535213,
+        "precision_weighted": 0.4522587453704502,
+        "recall_macro": 0.38606920932045014,
+        "recall_weighted": 0.37733142037302725,
+        "f1_macro": 0.3648643719401664,
+        "f1_weighted": 0.39222714246885
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.5792630676949443,
+        "Bhayanaka": 0.26936026936026936,
+        "Bibhatsa": 0.25147347740667975,
+        "Hasya": 0.03764705882352941,
+        "Karuna": 0.4570383912248629,
+        "Raudra": 0.6690777576853526,
+        "Shanta": 0.7111111111111111,
+        "Shringara": 0.26732673267326734,
+        "Veera": 0.04148148148148148
+      },
+      "lowest_class_f1": 0.03764705882352941,
+      "fit_and_validation_seconds": 27.68,
+      "warnings": []
+    },
+    {
+      "candidate": "linear_svm_c_0.1",
+      "feature_set": "combined",
+      "configuration": {
+        "algorithm": "LinearSVC",
+        "kernel": "linear",
+        "C": 0.1,
+        "class_weight": "balanced",
+        "max_iter": 5000,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.3285509325681492,
+        "precision_macro": 0.3952073231600676,
+        "precision_weighted": 0.44456615287107487,
+        "recall_macro": 0.3616168534134483,
+        "recall_weighted": 0.3285509325681492,
+        "f1_macro": 0.34585721065097,
+        "f1_weighted": 0.35249717880717824
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.39812206572769954,
+        "Bhayanaka": 0.27638190954773867,
+        "Bibhatsa": 0.2032520325203252,
+        "Hasya": 0.18585858585858586,
+        "Karuna": 0.36964980544747084,
+        "Raudra": 0.6748466257668712,
+        "Shanta": 0.7541766109785203,
+        "Shringara": 0.18035426731078905,
+        "Veera": 0.07007299270072993
+      },
+      "lowest_class_f1": 0.07007299270072993,
+      "fit_and_validation_seconds": 296.2,
+      "warnings": []
+    },
+    {
+      "candidate": "linear_svm_c_1.0",
+      "feature_set": "combined",
+      "configuration": {
+        "algorithm": "LinearSVC",
+        "kernel": "linear",
+        "C": 1.0,
+        "class_weight": "balanced",
+        "max_iter": 5000,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.3916786226685796,
+        "precision_macro": 0.44495060223997807,
+        "precision_weighted": 0.5185298711613502,
+        "recall_macro": 0.39937777312269473,
+        "recall_weighted": 0.3916786226685796,
+        "f1_macro": 0.3921993020318974,
+        "f1_weighted": 0.4219203838955074
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.47102115915363385,
+        "Bhayanaka": 0.4511627906976744,
+        "Bibhatsa": 0.1797752808988764,
+        "Hasya": 0.3590664272890485,
+        "Karuna": 0.364,
+        "Raudra": 0.72265625,
+        "Shanta": 0.7488151658767772,
+        "Shringara": 0.15770609318996415,
+        "Veera": 0.07559055118110236
+      },
+      "lowest_class_f1": 0.07559055118110236,
+      "fit_and_validation_seconds": 717.89,
+      "warnings": []
+    },
+    {
+      "candidate": "mlp_hidden_64",
+      "feature_set": "combined",
+      "configuration": {
+        "algorithm": "MLPClassifier",
+        "hidden_layer_sizes": [
+          64
+        ],
+        "alpha": 0.001,
+        "max_iter": 150,
+        "early_stopping": true,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.38127690100430417,
+        "precision_macro": 0.45926220652144434,
+        "precision_weighted": 0.5157583109516422,
+        "recall_macro": 0.3937891486682594,
+        "recall_weighted": 0.38127690100430417,
+        "f1_macro": 0.39237753535870845,
+        "f1_weighted": 0.41587196320463593
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.4628099173553719,
+        "Bhayanaka": 0.4519230769230769,
+        "Bibhatsa": 0.3605150214592275,
+        "Hasya": 0.23326133909287258,
+        "Karuna": 0.4580152671755725,
+        "Raudra": 0.553921568627451,
+        "Shanta": 0.8117359413202934,
+        "Shringara": 0.16,
+        "Veera": 0.0392156862745098
+      },
+      "lowest_class_f1": 0.0392156862745098,
+      "fit_and_validation_seconds": 11.84,
+      "warnings": []
+    },
+    {
+      "candidate": "mlp_hidden_128",
+      "feature_set": "combined",
+      "configuration": {
+        "algorithm": "MLPClassifier",
+        "hidden_layer_sizes": [
+          128
+        ],
+        "alpha": 0.001,
+        "max_iter": 150,
+        "early_stopping": true,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.4433285509325681,
+        "precision_macro": 0.4794112694714814,
+        "precision_weighted": 0.5571803194847168,
+        "recall_macro": 0.4400252297438172,
+        "recall_weighted": 0.4433285509325681,
+        "f1_macro": 0.4356758819794395,
+        "f1_weighted": 0.47566650137757444
+      },
+      "validation_per_class_f1": {
+        "Adbhuta": 0.5495093666369313,
+        "Bhayanaka": 0.5499462943071965,
+        "Bibhatsa": 0.37209302325581395,
+        "Hasya": 0.27176220806794055,
+        "Karuna": 0.5195729537366548,
+        "Raudra": 0.684931506849315,
+        "Shanta": 0.8133971291866029,
+        "Shringara": 0.09544468546637744,
+        "Veera": 0.06442577030812324
+      },
+      "lowest_class_f1": 0.06442577030812324,
+      "fit_and_validation_seconds": 21.67,
+      "warnings": []
+    }
+  ],
+  "test_detection_coverage": 0.7123913363783704,
+  "test_detected_count": 4835,
+  "test_total_count": 6787,
+  "test_evaluation_count": 1,
+  "test_metrics": {
+    "accuracy": 0.4264736297828335,
+    "precision_macro": 0.3790247887210711,
+    "precision_weighted": 0.5504535293694466,
+    "recall_macro": 0.3927942043663989,
+    "recall_weighted": 0.4264736297828335,
+    "f1_macro": 0.3434773783662449,
+    "f1_weighted": 0.4463391192981001
+  },
+  "test_per_class_f1": {
+    "Adbhuta": 0.0,
+    "Bhayanaka": 0.4133148404993065,
+    "Bibhatsa": 0.4371584699453552,
+    "Hasya": 0.22920517560073936,
+    "Karuna": 0.417910447761194,
+    "Raudra": 0.08333333333333333,
+    "Shanta": 0.39166666666666666,
+    "Shringara": 0.6820762368207623,
+    "Veera": 0.4366312346688471
+  },
+  "test_classification_report": {
+    "Adbhuta": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 128.0
+    },
+    "Bhayanaka": {
+      "precision": 0.41620111731843573,
+      "recall": 0.41046831955922863,
+      "f1-score": 0.4133148404993065,
+      "support": 726.0
+    },
+    "Bibhatsa": {
+      "precision": 0.32323232323232326,
+      "recall": 0.6751054852320675,
+      "f1-score": 0.4371584699453552,
+      "support": 237.0
+    },
+    "Hasya": {
+      "precision": 0.5740740740740741,
+      "recall": 0.14318706697459585,
+      "f1-score": 0.22920517560073936,
+      "support": 866.0
+    },
+    "Karuna": {
+      "precision": 0.3058252427184466,
+      "recall": 0.6596858638743456,
+      "f1-score": 0.417910447761194,
+      "support": 382.0
+    },
+    "Raudra": {
+      "precision": 0.04905660377358491,
+      "recall": 0.2765957446808511,
+      "f1-score": 0.08333333333333333,
+      "support": 94.0
+    },
+    "Shanta": {
+      "precision": 0.36153846153846153,
+      "recall": 0.42727272727272725,
+      "f1-score": 0.39166666666666666,
+      "support": 220.0
+    },
+    "Shringara": {
+      "precision": 0.8071017274472169,
+      "recall": 0.5905898876404494,
+      "f1-score": 0.6820762368207623,
+      "support": 1424.0
+    },
+    "Veera": {
+      "precision": 0.5741935483870968,
+      "recall": 0.35224274406332456,
+      "f1-score": 0.4366312346688471,
+      "support": 758.0
+    },
+    "accuracy": 0.4264736297828335,
+    "macro avg": {
+      "precision": 0.3790247887210711,
+      "recall": 0.3927942043663989,
+      "f1-score": 0.3434773783662449,
+      "support": 4835.0
+    },
+    "weighted avg": {
+      "precision": 0.5504535293694466,
+      "recall": 0.4264736297828335,
+      "f1-score": 0.4463391192981001,
+      "support": 4835.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Hasya",
+      "predicted": "Karuna",
+      "count": 329
+    },
+    {
+      "true": "Bhayanaka",
+      "predicted": "Raudra",
+      "count": 168
+    },
+    {
+      "true": "Veera",
+      "predicted": "Bhayanaka",
+      "count": 152
+    },
+    {
+      "true": "Shringara",
+      "predicted": "Karuna",
+      "count": 150
+    },
+    {
+      "true": "Bhayanaka",
+      "predicted": "Adbhuta",
+      "count": 138
+    },
+    {
+      "true": "Hasya",
+      "predicted": "Bibhatsa",
+      "count": 112
+    },
+    {
+      "true": "Shringara",
+      "predicted": "Bibhatsa",
+      "count": 104
+    },
+    {
+      "true": "Veera",
+      "predicted": "Raudra",
+      "count": 100
+    }
+  ],
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.3"
+}

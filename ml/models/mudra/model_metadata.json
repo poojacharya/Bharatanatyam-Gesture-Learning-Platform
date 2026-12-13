@@ -1,0 +1,977 @@
+{
+  "task": "mudra",
+  "selected_feature_set": "hand_landmarks",
+  "feature_dimensions": 63,
+  "feature_order": [
+    "hand_landmarks"
+  ],
+  "selected_candidate": "mlp_hidden_128",
+  "selected_configuration": {
+    "algorithm": "MLPClassifier",
+    "hidden_layer_sizes": [
+      128
+    ],
+    "alpha": 0.001,
+    "max_iter": 150,
+    "early_stopping": true,
+    "scaler": "StandardScaler"
+  },
+  "selection_policy": "Validation macro F1 primary; lowest per-class validation F1, weighted F1, then accuracy are tie-breakers.",
+  "class_labels": [
+    "Alapadmam(1)",
+    "Anjali(1)",
+    "Aralam(1)",
+    "Ardhachandran(1)",
+    "Ardhapathaka(1)",
+    "Berunda(1)",
+    "Bramaram(1)",
+    "Chakra(1)",
+    "Chandrakala(1)",
+    "Chaturam(1)",
+    "Garuda(1)",
+    "Hamsapaksha(1)",
+    "Hamsasyam(1)",
+    "Kangulam(1)",
+    "Kapith(1)",
+    "Kapotham(1)",
+    "Karkatta(1)",
+    "Kartariswastika(1)",
+    "Katakamukha_1",
+    "Katakamukha_2",
+    "Katakamukha_3",
+    "Katakavardhana(1)",
+    "Katrimukha(1)",
+    "Khatva(1)",
+    "Kilaka(1)",
+    "Kurma(1)",
+    "Matsya(1)",
+    "Mayura(1)",
+    "Mrigasirsha(1)",
+    "Mukulam(1)",
+    "Mushti(1)",
+    "Nagabandha(1)",
+    "Padmakosha(1)",
+    "Pasha(1)",
+    "Pathaka(1)",
+    "Pushpaputa(1)",
+    "Sakata(1)",
+    "Samputa(1)",
+    "Sarpasirsha(1)",
+    "Shanka(1)",
+    "Shivalinga(1)",
+    "Shukatundam(1)",
+    "Sikharam(1)",
+    "Simhamukham(1)",
+    "Suchi(1)",
+    "Swastikam(1)",
+    "Tamarachudam(1)",
+    "Tripathaka(1)",
+    "Trishulam(1)",
+    "Varaha(1)"
+  ],
+  "random_seed": 42,
+  "detection_policy": "Failed detections retained in manifests/reports and excluded from model fitting/scoring; all-zero sentinels are not valid feature rows.",
+  "preprocessing_policy": "StandardScaler is fitted only on training data inside the saved SVM/MLP pipeline. Random Forest uses raw landmark features.",
+  "scaler_file": null,
+  "scaler_note": "Scaler, when required, is serialized inside best_model.joblib.",
+  "split_counts": {
+    "train": {
+      "all": 19846,
+      "detected": 16135
+    },
+    "validation": {
+      "all": 4244,
+      "detected": 3415
+    },
+    "test": {
+      "all": 4341,
+      "detected": 3504
+    }
+  },
+  "validation_candidates": [
+    {
+      "candidate": "random_forest_depth_24",
+      "feature_set": "hand_landmarks",
+      "configuration": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 150,
+        "max_depth": 24,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_metrics": {
+        "accuracy": 0.9194729136163983,
+        "precision_macro": 0.914695416369888,
+        "precision_weighted": 0.922087022282891,
+        "recall_macro": 0.9098532970346018,
+        "recall_weighted": 0.9194729136163983,
+        "f1_macro": 0.9099807044340205,
+        "f1_weighted": 0.9189392518893262
+      },
+      "validation_per_class_f1": {
+        "Alapadmam(1)": 0.90625,
+        "Anjali(1)": 0.9139784946236559,
+        "Aralam(1)": 0.8833333333333333,
+        "Ardhachandran(1)": 0.8723404255319149,
+        "Ardhapathaka(1)": 0.8444444444444444,
+        "Berunda(1)": 0.9736842105263158,
+        "Bramaram(1)": 0.9038461538461539,
+        "Chakra(1)": 0.9759036144578314,
+        "Chandrakala(1)": 0.9333333333333333,
+        "Chaturam(1)": 1.0,
+        "Garuda(1)": 0.9853658536585366,
+        "Hamsapaksha(1)": 0.8181818181818182,
+        "Hamsasyam(1)": 0.7659574468085106,
+        "Kangulam(1)": 0.8333333333333334,
+        "Kapith(1)": 0.8387096774193549,
+        "Kapotham(1)": 0.9383886255924171,
+        "Karkatta(1)": 0.9210526315789473,
+        "Kartariswastika(1)": 0.9696969696969697,
+        "Katakamukha_1": 0.8721804511278195,
+        "Katakamukha_2": 0.8686868686868687,
+        "Katakamukha_3": 0.8495575221238938,
+        "Katakavardhana(1)": 0.9658536585365853,
+        "Katrimukha(1)": 0.8944099378881988,
+        "Khatva(1)": 1.0,
+        "Kilaka(1)": 0.9668874172185431,
+        "Kurma(1)": 0.8679245283018868,
+        "Matsya(1)": 0.9534883720930233,
+        "Mayura(1)": 0.9397590361445783,
+        "Mrigasirsha(1)": 0.825,
+        "Mukulam(1)": 0.8771929824561403,
+        "Mushti(1)": 0.9452054794520548,
+        "Nagabandha(1)": 0.9717514124293786,
+        "Padmakosha(1)": 0.9692307692307692,
+        "Pasha(1)": 0.9685534591194969,
+        "Pathaka(1)": 0.8867924528301887,
+        "Pushpaputa(1)": 0.9617486338797814,
+        "Sakata(1)": 0.9879518072289156,
+        "Samputa(1)": 0.8740740740740741,
+        "Sarpasirsha(1)": 0.8288288288288288,
+        "Shanka(1)": 0.9197860962566845,
+        "Shivalinga(1)": 0.9767441860465116,
+        "Shukatundam(1)": 0.8429752066115702,
+        "Sikharam(1)": 0.9914529914529915,
+        "Simhamukham(1)": 0.8,
+        "Suchi(1)": 0.8495575221238938,
+        "Swastikam(1)": 0.958904109589041,
+        "Tamarachudam(1)": 0.905982905982906,
+        "Tripathaka(1)": 0.8047337278106509,
+        "Trishulam(1)": 0.9295774647887324,
+        "Varaha(1)": 0.9664429530201343
+      },
+      "lowest_class_f1": 0.7659574468085106,
+      "fit_and_validation_seconds": 4.52,
+      "warnings": []
+    },
+    {
+      "candidate": "random_forest_depth_unlimited",
+      "feature_set": "hand_landmarks",
+      "configuration": {
+        "algorithm": "RandomForestClassifier",
+        "n_estimators": 150,
+        "max_depth": null,
+        "class_weight": "balanced_subsample"
+      },
+      "validation_metrics": {
+        "accuracy": 0.9171303074670571,
+        "precision_macro": 0.9128453884608494,
+        "precision_weighted": 0.9201029208277908,
+        "recall_macro": 0.9043924377524043,
+        "recall_weighted": 0.9171303074670571,
+        "f1_macro": 0.905521529706801,
+        "f1_weighted": 0.9162394480225002
+      },
+      "validation_per_class_f1": {
+        "Alapadmam(1)": 0.7586206896551724,
+        "Anjali(1)": 0.9247311827956989,
+        "Aralam(1)": 0.8983050847457628,
+        "Ardhachandran(1)": 0.7586206896551724,
+        "Ardhapathaka(1)": 0.8539325842696629,
+        "Berunda(1)": 0.9736842105263158,
+        "Bramaram(1)": 0.912621359223301,
+        "Chakra(1)": 0.975609756097561,
+        "Chandrakala(1)": 0.9423076923076923,
+        "Chaturam(1)": 1.0,
+        "Garuda(1)": 0.9901960784313726,
+        "Hamsapaksha(1)": 0.8181818181818182,
+        "Hamsasyam(1)": 0.8,
+        "Kangulam(1)": 0.8108108108108109,
+        "Kapith(1)": 0.8387096774193549,
+        "Kapotham(1)": 0.9523809523809523,
+        "Karkatta(1)": 0.9271523178807947,
+        "Kartariswastika(1)": 0.9700598802395209,
+        "Katakamukha_1": 0.8702290076335878,
+        "Katakamukha_2": 0.8686868686868687,
+        "Katakamukha_3": 0.831858407079646,
+        "Katakavardhana(1)": 0.9302325581395349,
+        "Katrimukha(1)": 0.9044585987261147,
+        "Khatva(1)": 1.0,
+        "Kilaka(1)": 0.9605263157894737,
+        "Kurma(1)": 0.8703703703703703,
+        "Matsya(1)": 0.9425287356321839,
+        "Mayura(1)": 0.9221556886227545,
+        "Mrigasirsha(1)": 0.8266666666666667,
+        "Mukulam(1)": 0.8771929824561403,
+        "Mushti(1)": 0.9452054794520548,
+        "Nagabandha(1)": 0.96,
+        "Padmakosha(1)": 0.9618320610687023,
+        "Pasha(1)": 0.9685534591194969,
+        "Pathaka(1)": 0.9074074074074074,
+        "Pushpaputa(1)": 0.9613259668508287,
+        "Sakata(1)": 0.9879518072289156,
+        "Samputa(1)": 0.8450704225352113,
+        "Sarpasirsha(1)": 0.8288288288288288,
+        "Shanka(1)": 0.925531914893617,
+        "Shivalinga(1)": 0.9767441860465116,
+        "Shukatundam(1)": 0.8429752066115702,
+        "Sikharam(1)": 0.9830508474576272,
+        "Simhamukham(1)": 0.8351648351648352,
+        "Suchi(1)": 0.8648648648648649,
+        "Swastikam(1)": 0.9636363636363636,
+        "Tamarachudam(1)": 0.907563025210084,
+        "Tripathaka(1)": 0.8095238095238095,
+        "Trishulam(1)": 0.9305555555555556,
+        "Varaha(1)": 0.9594594594594594
+      },
+      "lowest_class_f1": 0.7586206896551724,
+      "fit_and_validation_seconds": 4.68,
+      "warnings": []
+    },
+    {
+      "candidate": "rbf_svm_c_0.1",
+      "feature_set": "hand_landmarks",
+      "configuration": {
+        "algorithm": "SVC",
+        "kernel": "rbf",
+        "C": 0.1,
+        "gamma": "scale",
+        "class_weight": "balanced",
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.771303074670571,
+        "precision_macro": 0.7636495866863098,
+        "precision_weighted": 0.7842589684048777,
+        "recall_macro": 0.7576903653941821,
+        "recall_weighted": 0.771303074670571,
+        "f1_macro": 0.7521439633965809,
+        "f1_weighted": 0.7698921174879652
+      },
+      "validation_per_class_f1": {
+        "Alapadmam(1)": 0.7058823529411765,
+        "Anjali(1)": 0.6733668341708543,
+        "Aralam(1)": 0.7633587786259542,
+        "Ardhachandran(1)": 0.7899159663865546,
+        "Ardhapathaka(1)": 0.5176470588235295,
+        "Berunda(1)": 0.8794326241134752,
+        "Bramaram(1)": 0.6721311475409836,
+        "Chakra(1)": 0.9367088607594937,
+        "Chandrakala(1)": 0.9583333333333334,
+        "Chaturam(1)": 0.921875,
+        "Garuda(1)": 0.9108910891089109,
+        "Hamsapaksha(1)": 0.3673469387755102,
+        "Hamsasyam(1)": 0.6376811594202898,
+        "Kangulam(1)": 0.6097560975609756,
+        "Kapith(1)": 0.5921052631578947,
+        "Kapotham(1)": 0.7280701754385965,
+        "Karkatta(1)": 0.951048951048951,
+        "Kartariswastika(1)": 0.8791208791208791,
+        "Katakamukha_1": 0.6666666666666666,
+        "Katakamukha_2": 0.7102803738317757,
+        "Katakamukha_3": 0.5,
+        "Katakavardhana(1)": 0.9015544041450777,
+        "Katrimukha(1)": 0.7044025157232704,
+        "Khatva(1)": 0.9818181818181818,
+        "Kilaka(1)": 0.8819875776397516,
+        "Kurma(1)": 0.5688073394495413,
+        "Matsya(1)": 0.8187134502923976,
+        "Mayura(1)": 0.6783625730994152,
+        "Mrigasirsha(1)": 0.5633802816901409,
+        "Mukulam(1)": 0.6458333333333334,
+        "Mushti(1)": 0.8827586206896552,
+        "Nagabandha(1)": 0.8554216867469879,
+        "Padmakosha(1)": 0.7883211678832117,
+        "Pasha(1)": 0.9324324324324325,
+        "Pathaka(1)": 0.717948717948718,
+        "Pushpaputa(1)": 0.8950276243093923,
+        "Sakata(1)": 0.9878048780487805,
+        "Samputa(1)": 0.704225352112676,
+        "Sarpasirsha(1)": 0.6956521739130435,
+        "Shanka(1)": 0.6593406593406593,
+        "Shivalinga(1)": 0.8947368421052632,
+        "Shukatundam(1)": 0.6915887850467289,
+        "Sikharam(1)": 0.9655172413793104,
+        "Simhamukham(1)": 0.625,
+        "Suchi(1)": 0.7387387387387387,
+        "Swastikam(1)": 0.77,
+        "Tamarachudam(1)": 0.6017699115044248,
+        "Tripathaka(1)": 0.546875,
+        "Trishulam(1)": 0.7428571428571429,
+        "Varaha(1)": 0.7947019867549668
+      },
+      "lowest_class_f1": 0.3673469387755102,
+      "fit_and_validation_seconds": 15.23,
+      "warnings": [
+        "FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+      ]
+    },
+    {
+      "candidate": "rbf_svm_c_1.0",
+      "feature_set": "hand_landmarks",
+      "configuration": {
+        "algorithm": "SVC",
+        "kernel": "rbf",
+        "C": 1.0,
+        "gamma": "scale",
+        "class_weight": "balanced",
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.9165446559297218,
+        "precision_macro": 0.9105077713038945,
+        "precision_weighted": 0.9216532497459237,
+        "recall_macro": 0.9099327677382955,
+        "recall_weighted": 0.9165446559297218,
+        "f1_macro": 0.907014632033707,
+        "f1_weighted": 0.9162371115113408
+      },
+      "validation_per_class_f1": {
+        "Alapadmam(1)": 0.7540983606557377,
+        "Anjali(1)": 0.8246445497630331,
+        "Aralam(1)": 0.8983050847457628,
+        "Ardhachandran(1)": 0.9702970297029703,
+        "Ardhapathaka(1)": 0.8351648351648352,
+        "Berunda(1)": 0.9673202614379085,
+        "Bramaram(1)": 0.9090909090909091,
+        "Chakra(1)": 1.0,
+        "Chandrakala(1)": 0.9607843137254902,
+        "Chaturam(1)": 1.0,
+        "Garuda(1)": 0.9805825242718447,
+        "Hamsapaksha(1)": 0.7307692307692307,
+        "Hamsasyam(1)": 0.8356164383561644,
+        "Kangulam(1)": 0.8611111111111112,
+        "Kapith(1)": 0.819672131147541,
+        "Kapotham(1)": 0.8857142857142857,
+        "Karkatta(1)": 0.9859154929577465,
+        "Kartariswastika(1)": 0.9879518072289156,
+        "Katakamukha_1": 0.8148148148148148,
+        "Katakamukha_2": 0.8653846153846154,
+        "Katakamukha_3": 0.7272727272727273,
+        "Katakavardhana(1)": 0.9751243781094527,
+        "Katrimukha(1)": 0.8846153846153846,
+        "Khatva(1)": 1.0,
+        "Kilaka(1)": 0.9801324503311258,
+        "Kurma(1)": 0.8076923076923077,
+        "Matsya(1)": 0.9523809523809523,
+        "Mayura(1)": 0.9349112426035503,
+        "Mrigasirsha(1)": 0.8048780487804879,
+        "Mukulam(1)": 0.9322033898305084,
+        "Mushti(1)": 0.9790209790209791,
+        "Nagabandha(1)": 0.9828571428571429,
+        "Padmakosha(1)": 0.9848484848484849,
+        "Pasha(1)": 0.974025974025974,
+        "Pathaka(1)": 0.9074074074074074,
+        "Pushpaputa(1)": 0.9662921348314607,
+        "Sakata(1)": 0.9879518072289156,
+        "Samputa(1)": 0.8857142857142857,
+        "Sarpasirsha(1)": 0.905982905982906,
+        "Shanka(1)": 0.8620689655172413,
+        "Shivalinga(1)": 0.9659090909090909,
+        "Shukatundam(1)": 0.8205128205128205,
+        "Sikharam(1)": 0.9827586206896551,
+        "Simhamukham(1)": 0.8735632183908046,
+        "Suchi(1)": 0.8983050847457628,
+        "Swastikam(1)": 0.927536231884058,
+        "Tamarachudam(1)": 0.890625,
+        "Tripathaka(1)": 0.8717948717948718,
+        "Trishulam(1)": 0.8551724137931035,
+        "Varaha(1)": 0.9419354838709677
+      },
+      "lowest_class_f1": 0.7272727272727273,
+      "fit_and_validation_seconds": 7.54,
+      "warnings": [
+        "FutureWarning: The `probability` parameter was deprecated in 1.9 and will be removed in version 1.11. Use `CalibratedClassifierCV(SVC(), ensemble=False)` instead of `SVC(probability=True)`"
+      ]
+    },
+    {
+      "candidate": "mlp_hidden_64",
+      "feature_set": "hand_landmarks",
+      "configuration": {
+        "algorithm": "MLPClassifier",
+        "hidden_layer_sizes": [
+          64
+        ],
+        "alpha": 0.001,
+        "max_iter": 150,
+        "early_stopping": true,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.9159590043923865,
+        "precision_macro": 0.9045592968007062,
+        "precision_weighted": 0.917131188863706,
+        "recall_macro": 0.9054541145741246,
+        "recall_weighted": 0.9159590043923865,
+        "f1_macro": 0.9032560426542989,
+        "f1_weighted": 0.915070766620805
+      },
+      "validation_per_class_f1": {
+        "Alapadmam(1)": 0.8955223880597015,
+        "Anjali(1)": 0.925531914893617,
+        "Aralam(1)": 0.905982905982906,
+        "Ardhachandran(1)": 0.8842105263157894,
+        "Ardhapathaka(1)": 0.8089887640449438,
+        "Berunda(1)": 0.9605263157894737,
+        "Bramaram(1)": 0.8947368421052632,
+        "Chakra(1)": 0.9529411764705882,
+        "Chandrakala(1)": 0.9320388349514563,
+        "Chaturam(1)": 0.9915966386554622,
+        "Garuda(1)": 0.9901960784313726,
+        "Hamsapaksha(1)": 0.6818181818181818,
+        "Hamsasyam(1)": 0.8783783783783784,
+        "Kangulam(1)": 0.8285714285714286,
+        "Kapith(1)": 0.8347826086956521,
+        "Kapotham(1)": 0.927536231884058,
+        "Karkatta(1)": 0.9929078014184397,
+        "Kartariswastika(1)": 0.9879518072289156,
+        "Katakamukha_1": 0.8372093023255814,
+        "Katakamukha_2": 0.8411214953271028,
+        "Katakamukha_3": 0.6666666666666666,
+        "Katakavardhana(1)": 0.9509803921568627,
+        "Katrimukha(1)": 0.8533333333333334,
+        "Khatva(1)": 0.9818181818181818,
+        "Kilaka(1)": 0.9801324503311258,
+        "Kurma(1)": 0.8518518518518519,
+        "Matsya(1)": 0.9595375722543352,
+        "Mayura(1)": 0.9454545454545454,
+        "Mrigasirsha(1)": 0.7674418604651163,
+        "Mukulam(1)": 0.8548387096774194,
+        "Mushti(1)": 0.9726027397260274,
+        "Nagabandha(1)": 0.9659090909090909,
+        "Padmakosha(1)": 0.9692307692307692,
+        "Pasha(1)": 0.9316770186335404,
+        "Pathaka(1)": 0.9345794392523364,
+        "Pushpaputa(1)": 0.9775280898876404,
+        "Sakata(1)": 0.9879518072289156,
+        "Samputa(1)": 0.8976377952755905,
+        "Sarpasirsha(1)": 0.9256198347107438,
+        "Shanka(1)": 0.9166666666666666,
+        "Shivalinga(1)": 1.0,
+        "Shukatundam(1)": 0.7666666666666667,
+        "Sikharam(1)": 0.9830508474576272,
+        "Simhamukham(1)": 0.8631578947368421,
+        "Suchi(1)": 0.8813559322033898,
+        "Swastikam(1)": 0.958904109589041,
+        "Tamarachudam(1)": 0.8181818181818182,
+        "Tripathaka(1)": 0.8292682926829268,
+        "Trishulam(1)": 0.8794326241134752,
+        "Varaha(1)": 0.9387755102040817
+      },
+      "lowest_class_f1": 0.6666666666666666,
+      "fit_and_validation_seconds": 5.47,
+      "warnings": []
+    },
+    {
+      "candidate": "mlp_hidden_128",
+      "feature_set": "hand_landmarks",
+      "configuration": {
+        "algorithm": "MLPClassifier",
+        "hidden_layer_sizes": [
+          128
+        ],
+        "alpha": 0.001,
+        "max_iter": 150,
+        "early_stopping": true,
+        "scaler": "StandardScaler"
+      },
+      "validation_metrics": {
+        "accuracy": 0.9431918008784773,
+        "precision_macro": 0.9358711035192059,
+        "precision_weighted": 0.9451954580383743,
+        "recall_macro": 0.9379203492386385,
+        "recall_weighted": 0.9431918008784773,
+        "f1_macro": 0.935388607259494,
+        "f1_weighted": 0.9429241265858991
+      },
+      "validation_per_class_f1": {
+        "Alapadmam(1)": 0.9565217391304348,
+        "Anjali(1)": 0.9617486338797814,
+        "Aralam(1)": 0.8925619834710744,
+        "Ardhachandran(1)": 0.9803921568627451,
+        "Ardhapathaka(1)": 0.8636363636363636,
+        "Berunda(1)": 0.9733333333333334,
+        "Bramaram(1)": 0.9272727272727272,
+        "Chakra(1)": 0.9585798816568047,
+        "Chandrakala(1)": 0.9514563106796117,
+        "Chaturam(1)": 0.9915966386554622,
+        "Garuda(1)": 0.9853658536585366,
+        "Hamsapaksha(1)": 0.9130434782608695,
+        "Hamsasyam(1)": 0.8732394366197183,
+        "Kangulam(1)": 0.821917808219178,
+        "Kapith(1)": 0.8571428571428571,
+        "Kapotham(1)": 0.966824644549763,
+        "Karkatta(1)": 0.9859154929577465,
+        "Kartariswastika(1)": 0.9818181818181818,
+        "Katakamukha_1": 0.9197080291970803,
+        "Katakamukha_2": 0.8627450980392157,
+        "Katakamukha_3": 0.7058823529411765,
+        "Katakavardhana(1)": 0.9902912621359223,
+        "Katrimukha(1)": 0.8774193548387097,
+        "Khatva(1)": 0.9818181818181818,
+        "Kilaka(1)": 0.9733333333333334,
+        "Kurma(1)": 0.8653846153846154,
+        "Matsya(1)": 0.9764705882352941,
+        "Mayura(1)": 0.9815950920245399,
+        "Mrigasirsha(1)": 0.8505747126436781,
+        "Mukulam(1)": 0.9152542372881356,
+        "Mushti(1)": 0.993103448275862,
+        "Nagabandha(1)": 0.9943502824858758,
+        "Padmakosha(1)": 0.9770992366412213,
+        "Pasha(1)": 0.9808917197452229,
+        "Pathaka(1)": 0.9433962264150944,
+        "Pushpaputa(1)": 0.9775280898876404,
+        "Sakata(1)": 0.9939393939393939,
+        "Samputa(1)": 0.9606299212598425,
+        "Sarpasirsha(1)": 0.9508196721311475,
+        "Shanka(1)": 0.9543147208121827,
+        "Shivalinga(1)": 1.0,
+        "Shukatundam(1)": 0.8771929824561403,
+        "Sikharam(1)": 0.9914529914529915,
+        "Simhamukham(1)": 0.8817204301075269,
+        "Suchi(1)": 0.8983050847457628,
+        "Swastikam(1)": 0.9771689497716894,
+        "Tamarachudam(1)": 0.95,
+        "Tripathaka(1)": 0.8571428571428571,
+        "Trishulam(1)": 0.920863309352518,
+        "Varaha(1)": 0.9466666666666667
+      },
+      "lowest_class_f1": 0.7058823529411765,
+      "fit_and_validation_seconds": 12.46,
+      "warnings": []
+    }
+  ],
+  "test_detection_coverage": 0.8071872840359364,
+  "test_detected_count": 3504,
+  "test_total_count": 4341,
+  "test_evaluation_count": 1,
+  "test_metrics": {
+    "accuracy": 0.9383561643835616,
+    "precision_macro": 0.9363606050282478,
+    "precision_weighted": 0.9431943423748127,
+    "recall_macro": 0.9292248156054348,
+    "recall_weighted": 0.9383561643835616,
+    "f1_macro": 0.9298774447543805,
+    "f1_weighted": 0.9383671584701907
+  },
+  "test_per_class_f1": {
+    "Alapadmam(1)": 0.7216494845360825,
+    "Anjali(1)": 0.9333333333333333,
+    "Aralam(1)": 0.9349112426035503,
+    "Ardhachandran(1)": 0.9178082191780822,
+    "Ardhapathaka(1)": 0.84472049689441,
+    "Berunda(1)": 0.9942196531791907,
+    "Bramaram(1)": 0.9570552147239264,
+    "Chakra(1)": 0.967391304347826,
+    "Chandrakala(1)": 1.0,
+    "Chaturam(1)": 0.9876543209876543,
+    "Garuda(1)": 1.0,
+    "Hamsapaksha(1)": 0.8888888888888888,
+    "Hamsasyam(1)": 0.8695652173913043,
+    "Kangulam(1)": 0.8333333333333334,
+    "Kapith(1)": 0.9246231155778895,
+    "Kapotham(1)": 0.9844559585492227,
+    "Karkatta(1)": 0.994475138121547,
+    "Kartariswastika(1)": 0.9447236180904522,
+    "Katakamukha_1": 0.9298245614035088,
+    "Katakamukha_2": 0.8888888888888888,
+    "Katakamukha_3": 0.9292929292929293,
+    "Katakavardhana(1)": 0.9636363636363636,
+    "Katrimukha(1)": 0.9193548387096774,
+    "Khatva(1)": 0.9923664122137404,
+    "Kilaka(1)": 0.9473684210526315,
+    "Kurma(1)": 0.9117647058823529,
+    "Matsya(1)": 0.953125,
+    "Mayura(1)": 0.8813559322033898,
+    "Mrigasirsha(1)": 0.9818181818181818,
+    "Mukulam(1)": 0.9135802469135802,
+    "Mushti(1)": 0.9523809523809523,
+    "Nagabandha(1)": 0.9939393939393939,
+    "Padmakosha(1)": 0.8275862068965517,
+    "Pasha(1)": 0.9743589743589743,
+    "Pathaka(1)": 0.7954545454545454,
+    "Pushpaputa(1)": 0.9545454545454546,
+    "Sakata(1)": 0.9826589595375722,
+    "Samputa(1)": 0.9438202247191011,
+    "Sarpasirsha(1)": 0.9133858267716536,
+    "Shanka(1)": 0.9741379310344828,
+    "Shivalinga(1)": 0.9947643979057592,
+    "Shukatundam(1)": 0.8111888111888111,
+    "Sikharam(1)": 0.9790209790209791,
+    "Simhamukham(1)": 0.9176470588235294,
+    "Suchi(1)": 0.9074074074074074,
+    "Swastikam(1)": 1.0,
+    "Tamarachudam(1)": 0.9243697478991597,
+    "Tripathaka(1)": 0.8503937007874016,
+    "Trishulam(1)": 0.9285714285714286,
+    "Varaha(1)": 0.9570552147239264
+  },
+  "test_classification_report": {
+    "Alapadmam(1)": {
+      "precision": 0.5833333333333334,
+      "recall": 0.9459459459459459,
+      "f1-score": 0.7216494845360825,
+      "support": 37.0
+    },
+    "Anjali(1)": {
+      "precision": 0.9166666666666666,
+      "recall": 0.9506172839506173,
+      "f1-score": 0.9333333333333333,
+      "support": 81.0
+    },
+    "Aralam(1)": {
+      "precision": 0.8977272727272727,
+      "recall": 0.9753086419753086,
+      "f1-score": 0.9349112426035503,
+      "support": 81.0
+    },
+    "Ardhachandran(1)": {
+      "precision": 0.9571428571428572,
+      "recall": 0.881578947368421,
+      "f1-score": 0.9178082191780822,
+      "support": 76.0
+    },
+    "Ardhapathaka(1)": {
+      "precision": 0.9714285714285714,
+      "recall": 0.7472527472527473,
+      "f1-score": 0.84472049689441,
+      "support": 91.0
+    },
+    "Berunda(1)": {
+      "precision": 0.9885057471264368,
+      "recall": 1.0,
+      "f1-score": 0.9942196531791907,
+      "support": 86.0
+    },
+    "Bramaram(1)": {
+      "precision": 0.9176470588235294,
+      "recall": 1.0,
+      "f1-score": 0.9570552147239264,
+      "support": 78.0
+    },
+    "Chakra(1)": {
+      "precision": 0.9368421052631579,
+      "recall": 1.0,
+      "f1-score": 0.967391304347826,
+      "support": 89.0
+    },
+    "Chandrakala(1)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 68.0
+    },
+    "Chaturam(1)": {
+      "precision": 0.975609756097561,
+      "recall": 1.0,
+      "f1-score": 0.9876543209876543,
+      "support": 80.0
+    },
+    "Garuda(1)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 88.0
+    },
+    "Hamsapaksha(1)": {
+      "precision": 0.9411764705882353,
+      "recall": 0.8421052631578947,
+      "f1-score": 0.8888888888888888,
+      "support": 19.0
+    },
+    "Hamsasyam(1)": {
+      "precision": 0.8108108108108109,
+      "recall": 0.9375,
+      "f1-score": 0.8695652173913043,
+      "support": 64.0
+    },
+    "Kangulam(1)": {
+      "precision": 0.8163265306122449,
+      "recall": 0.851063829787234,
+      "f1-score": 0.8333333333333334,
+      "support": 47.0
+    },
+    "Kapith(1)": {
+      "precision": 0.9019607843137255,
+      "recall": 0.9484536082474226,
+      "f1-score": 0.9246231155778895,
+      "support": 97.0
+    },
+    "Kapotham(1)": {
+      "precision": 0.9895833333333334,
+      "recall": 0.979381443298969,
+      "f1-score": 0.9844559585492227,
+      "support": 97.0
+    },
+    "Karkatta(1)": {
+      "precision": 0.989010989010989,
+      "recall": 1.0,
+      "f1-score": 0.994475138121547,
+      "support": 90.0
+    },
+    "Kartariswastika(1)": {
+      "precision": 0.9038461538461539,
+      "recall": 0.9894736842105263,
+      "f1-score": 0.9447236180904522,
+      "support": 95.0
+    },
+    "Katakamukha_1": {
+      "precision": 0.9814814814814815,
+      "recall": 0.8833333333333333,
+      "f1-score": 0.9298245614035088,
+      "support": 60.0
+    },
+    "Katakamukha_2": {
+      "precision": 0.9655172413793104,
+      "recall": 0.8235294117647058,
+      "f1-score": 0.8888888888888888,
+      "support": 34.0
+    },
+    "Katakamukha_3": {
+      "precision": 1.0,
+      "recall": 0.8679245283018868,
+      "f1-score": 0.9292929292929293,
+      "support": 53.0
+    },
+    "Katakavardhana(1)": {
+      "precision": 0.9636363636363636,
+      "recall": 0.9636363636363636,
+      "f1-score": 0.9636363636363636,
+      "support": 110.0
+    },
+    "Katrimukha(1)": {
+      "precision": 0.95,
+      "recall": 0.890625,
+      "f1-score": 0.9193548387096774,
+      "support": 64.0
+    },
+    "Khatva(1)": {
+      "precision": 0.9848484848484849,
+      "recall": 1.0,
+      "f1-score": 0.9923664122137404,
+      "support": 65.0
+    },
+    "Kilaka(1)": {
+      "precision": 0.9642857142857143,
+      "recall": 0.9310344827586207,
+      "f1-score": 0.9473684210526315,
+      "support": 58.0
+    },
+    "Kurma(1)": {
+      "precision": 0.9117647058823529,
+      "recall": 0.9117647058823529,
+      "f1-score": 0.9117647058823529,
+      "support": 68.0
+    },
+    "Matsya(1)": {
+      "precision": 0.953125,
+      "recall": 0.953125,
+      "f1-score": 0.953125,
+      "support": 64.0
+    },
+    "Mayura(1)": {
+      "precision": 0.9285714285714286,
+      "recall": 0.8387096774193549,
+      "f1-score": 0.8813559322033898,
+      "support": 62.0
+    },
+    "Mrigasirsha(1)": {
+      "precision": 0.9818181818181818,
+      "recall": 0.9818181818181818,
+      "f1-score": 0.9818181818181818,
+      "support": 55.0
+    },
+    "Mukulam(1)": {
+      "precision": 1.0,
+      "recall": 0.8409090909090909,
+      "f1-score": 0.9135802469135802,
+      "support": 44.0
+    },
+    "Mushti(1)": {
+      "precision": 0.975609756097561,
+      "recall": 0.9302325581395349,
+      "f1-score": 0.9523809523809523,
+      "support": 43.0
+    },
+    "Nagabandha(1)": {
+      "precision": 0.9879518072289156,
+      "recall": 1.0,
+      "f1-score": 0.9939393939393939,
+      "support": 82.0
+    },
+    "Padmakosha(1)": {
+      "precision": 0.9836065573770492,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.8275862068965517,
+      "support": 84.0
+    },
+    "Pasha(1)": {
+      "precision": 0.95,
+      "recall": 1.0,
+      "f1-score": 0.9743589743589743,
+      "support": 76.0
+    },
+    "Pathaka(1)": {
+      "precision": 0.8333333333333334,
+      "recall": 0.7608695652173914,
+      "f1-score": 0.7954545454545454,
+      "support": 46.0
+    },
+    "Pushpaputa(1)": {
+      "precision": 0.9264705882352942,
+      "recall": 0.984375,
+      "f1-score": 0.9545454545454546,
+      "support": 64.0
+    },
+    "Sakata(1)": {
+      "precision": 0.9770114942528736,
+      "recall": 0.9883720930232558,
+      "f1-score": 0.9826589595375722,
+      "support": 86.0
+    },
+    "Samputa(1)": {
+      "precision": 0.9545454545454546,
+      "recall": 0.9333333333333333,
+      "f1-score": 0.9438202247191011,
+      "support": 45.0
+    },
+    "Sarpasirsha(1)": {
+      "precision": 0.8923076923076924,
+      "recall": 0.9354838709677419,
+      "f1-score": 0.9133858267716536,
+      "support": 62.0
+    },
+    "Shanka(1)": {
+      "precision": 0.9741379310344828,
+      "recall": 0.9741379310344828,
+      "f1-score": 0.9741379310344828,
+      "support": 116.0
+    },
+    "Shivalinga(1)": {
+      "precision": 0.9895833333333334,
+      "recall": 1.0,
+      "f1-score": 0.9947643979057592,
+      "support": 95.0
+    },
+    "Shukatundam(1)": {
+      "precision": 0.8055555555555556,
+      "recall": 0.8169014084507042,
+      "f1-score": 0.8111888111888111,
+      "support": 71.0
+    },
+    "Sikharam(1)": {
+      "precision": 0.9859154929577465,
+      "recall": 0.9722222222222222,
+      "f1-score": 0.9790209790209791,
+      "support": 72.0
+    },
+    "Simhamukham(1)": {
+      "precision": 0.975,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.9176470588235294,
+      "support": 45.0
+    },
+    "Suchi(1)": {
+      "precision": 0.98,
+      "recall": 0.8448275862068966,
+      "f1-score": 0.9074074074074074,
+      "support": 58.0
+    },
+    "Swastikam(1)": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 107.0
+    },
+    "Tamarachudam(1)": {
+      "precision": 0.8870967741935484,
+      "recall": 0.9649122807017544,
+      "f1-score": 0.9243697478991597,
+      "support": 57.0
+    },
+    "Tripathaka(1)": {
+      "precision": 0.7605633802816901,
+      "recall": 0.9642857142857143,
+      "f1-score": 0.8503937007874016,
+      "support": 56.0
+    },
+    "Trishulam(1)": {
+      "precision": 0.9454545454545454,
+      "recall": 0.9122807017543859,
+      "f1-score": 0.9285714285714286,
+      "support": 57.0
+    },
+    "Varaha(1)": {
+      "precision": 0.9512195121951219,
+      "recall": 0.9629629629629629,
+      "f1-score": 0.9570552147239264,
+      "support": 81.0
+    },
+    "accuracy": 0.9383561643835616,
+    "macro avg": {
+      "precision": 0.9363606050282478,
+      "recall": 0.9292248156054348,
+      "f1-score": 0.9298774447543805,
+      "support": 3504.0
+    },
+    "weighted avg": {
+      "precision": 0.9431943423748127,
+      "recall": 0.9383561643835616,
+      "f1-score": 0.9383671584701907,
+      "support": 3504.0
+    }
+  },
+  "top_confusions": [
+    {
+      "true": "Padmakosha(1)",
+      "predicted": "Alapadmam(1)",
+      "count": 24
+    },
+    {
+      "true": "Ardhapathaka(1)",
+      "predicted": "Hamsasyam(1)",
+      "count": 12
+    },
+    {
+      "true": "Shukatundam(1)",
+      "predicted": "Kartariswastika(1)",
+      "count": 10
+    },
+    {
+      "true": "Mayura(1)",
+      "predicted": "Tripathaka(1)",
+      "count": 9
+    },
+    {
+      "true": "Ardhachandran(1)",
+      "predicted": "Shukatundam(1)",
+      "count": 8
+    },
+    {
+      "true": "Mukulam(1)",
+      "predicted": "Kangulam(1)",
+      "count": 7
+    },
+    {
+      "true": "Pathaka(1)",
+      "predicted": "Anjali(1)",
+      "count": 5
+    },
+    {
+      "true": "Katakamukha_3",
+      "predicted": "Sarpasirsha(1)",
+      "count": 5
+    }
+  ],
+  "sklearn_version": "1.9.1",
+  "numpy_version": "2.5.3"
+}

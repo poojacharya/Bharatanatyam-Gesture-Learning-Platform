@@ -1,0 +1,24 @@
+{
+  "classes": [
+    "Adbhuta",
+    "Bhayanaka",
+    "Bibhatsa",
+    "Hasya",
+    "Karuna",
+    "Raudra",
+    "Shanta",
+    "Shringara",
+    "Veera"
+  ],
+  "label_to_index": {
+    "Adbhuta": 0,
+    "Bhayanaka": 1,
+    "Bibhatsa": 2,
+    "Hasya": 3,
+    "Karuna": 4,
+    "Raudra": 5,
+    "Shanta": 6,
+    "Shringara": 7,
+    "Veera": 8
+  }
+}

@@ -1,0 +1,10 @@
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.34,<1.0
+python-multipart>=0.0.20,<1.0
+
+# Match the environment used to train and validate the saved Mudra model.
+joblib==1.6.0
+mediapipe==0.10.35
+numpy==2.5.3
+opencv-contrib-python==4.14.0.94
+scikit-learn==1.9.1
